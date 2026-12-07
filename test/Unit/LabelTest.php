@@ -51,17 +51,17 @@ final class LabelTest extends Framework\TestCase
      */
     public static function provideLineBreak(): iterable
     {
-        yield 'carriage return' => [
-            "\r",
+        $values = [
+            'carriage-return' => "\r",
+            'carriage-return-and-line-feed' => "\r\n",
+            'line-feed' => "\n",
         ];
 
-        yield 'line feed' => [
-            "\n",
-        ];
-
-        yield 'carriage return and line feed' => [
-            "\r\n",
-        ];
+        foreach ($values as $key => $lineBreak) {
+            yield $key => [
+                $lineBreak,
+            ];
+        }
     }
 
     public function testFromStringReturnsLabelWhenValueDoesNotContainLineBreak(): void
